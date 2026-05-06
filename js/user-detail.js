@@ -1,0 +1,7 @@
+const id=new URLSearchParams(location.search).get('id');
+function setVal(k,v){const el=document.getElementById(k); if(el) el.value=v||''}
+function toggleRoleFields(){ const r=role.value; branchBox.classList.toggle('hidden',r!=='branch-admin'); agencyBox.classList.toggle('hidden',r!=='agency'); }
+async function init(){ if(!NS_AUTH.requireRole('main-admin')) return; await loadUser(); form.addEventListener('submit',saveUser); }
+async function loadUser(){ msg.textContent=''; const res=await NS_AUTH.api('/api/users/'+encodeURIComponent(id)); const data=await res.json(); if(!res.ok||!data.success){msg.textContent=data.message||'User not found'; return;} const u=data.user; ['role','name','email','phone','address','branchName','agencyName','companyName','personalName','status','permissionNote'].forEach(k=>setVal(k,u[k])); password.value=''; if(u.visitingCard){oldCard.href=u.visitingCard; oldCard.classList.remove('hidden')} else oldCard.classList.add('hidden'); toggleRoleFields(); }
+async function saveUser(e){ e.preventDefault(); msg.textContent=''; const fd=new FormData(form); if(!password.value.trim()) fd.delete('password'); const res=await NS_AUTH.api('/api/users/'+encodeURIComponent(id),{method:'PUT',body:fd}); const data=await res.json(); if(!res.ok||!data.success){msg.textContent=data.message||'Save failed'; return;} Swal.fire({icon:'success',title:'Save',text:'Permission user updated and saved to database.'}); await loadUser(); if(window.opener && !window.opener.closed && window.opener.loadUsers) window.opener.loadUsers(); }
+init();

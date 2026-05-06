@@ -1,0 +1,13 @@
+NextSure updated features:
+1. Secure email/password login with invalid login message.
+2. Google login button via Firebase compat config. Add localhost/nextsure.xyz to Firebase Authorized Domains.
+3. Login required before order confirmation.
+4. Customer sees own orders only. Agency sees own orders only. Branch sees only assigned orders. Main admin sees all.
+5. Main admin opens each order in a new window (Open button), edits order with same rate calculator logic.
+6. Plan / age / duration / multiplier / offer change recalculates price automatically.
+7. Main admin assigns order to only one selected branch admin.
+8. Branch admin has copy buttons behind each order row field.
+9. Bill Create generates unique NS + 5 digit bill ID, no duplicate.
+10. Bill page has NextSure logo, customer/agency info, order info, premium, VAT, discount, total payable, amount in words, bank details, and QR code.
+11. QR code opens only that bill page.
+12. Profile menu/user name appears on website right side; profile page is role-based.

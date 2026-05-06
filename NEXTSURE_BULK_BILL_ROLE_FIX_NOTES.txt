@@ -1,0 +1,14 @@
+NextSure bulk bill + role signup fix
+
+Changes:
+1. Bulk Bill Create now creates one bill for every selected valid order.
+2. Bulk Bill Create opens one bulk bill print page with all generated bills, avoiding browser popup blocking.
+3. Added public/bulk-bills.html for printing/saving all selected bills together.
+4. Agency-created orders now generate bills to the agency profile name and agency profile address.
+5. Public signup is now customer-only.
+6. Agency and Branch Admin accounts must be created by Main Admin from Permission panel.
+7. Main Admin Permission panel remains responsible for Agency/Branch Admin create, edit, permission enable/disable, save, delete.
+
+Important:
+- Run npm start again after replacing files.
+- Clear browser cache/localStorage if old login/register UI still appears.

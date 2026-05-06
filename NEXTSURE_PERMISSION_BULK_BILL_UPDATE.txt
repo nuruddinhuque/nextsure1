@@ -1,0 +1,27 @@
+NextSure Permission + Bulk Bill Update
+
+Updated features:
+1. Main Admin Permission Panel added: /permissions.html
+2. Main Admin can create/edit/update/save/delete Branch Admin, Agency, Customer users.
+3. Permission status added: active/disabled. Disabled users cannot login.
+4. Main Admin dashboard now has Permission button.
+5. Main Admin can select multiple orders and create many bills together.
+6. Main Admin can still create one bill from one order.
+7. Dashboard Order ID is clickable and opens the order in a new window.
+8. Admin order edit page now has Country select and Insurance Company select matching order form data.
+9. Plan/Age/Duration/Multiplier/Offer changes recalculate price exactly through the shared rate calculator.
+10. Main Admin cannot upload policy PDF from order edit page. Policy PDF upload is branch-admin only.
+11. Branch Admin only sees orders assigned by Main Admin.
+12. Customer and Agency only see their own created orders.
+13. Role protected pages redirect wrong-role users back to dashboard.
+
+Main files changed:
+- server.js
+- public/dashboard.html
+- public/js/dashboard.js
+- public/order-detail.html
+- public/js/order-detail.js
+- public/permissions.html
+- public/js/permissions.js
+- public/js/auth.js
+- public/js/nextsure-options.js
